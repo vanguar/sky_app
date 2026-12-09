@@ -75,7 +75,9 @@
     "install": "App installieren",
     "tonight": "Heute Nacht",
     "weather": "Beobachtungsbedingungen",
-    "meteors": "Meteorströme"
+    "meteors": "Meteorströme",
+    "support": "⭐ AstroPoint unterstützen",
+    "homeScreen": "Zum Startbildschirm"
   },
   "filters": {
     "label": "Schnellfilter",
@@ -628,5 +630,20 @@
       "weatherFavourable": "Das Wetter sieht günstig aus.",
       "weatherUnfavourable": "Das Wetter sieht ungünstig aus."
     }
+  },
+  "support": {
+    "title": "AstroPoint unterstützen",
+    "text": "AstroPoint ist kostenlos und bleibt kostenlos, ohne Werbung und ohne Konto. Wenn es dir gefällt, kannst du die Entwicklung mit Telegram-Sternen unterstützen. Spenden sind freiwillig und schalten nichts frei.",
+    "choose": "Wähle einen Betrag:",
+    "amount": "{{n}} ⭐",
+    "inTelegram": "In Telegram unterstützen",
+    "websiteHint": "Spenden erfolgen mit Telegram-Sternen in unserem Bot.",
+    "thanks": "Danke für deine Unterstützung! Klaren Himmel 💙",
+    "failed": "Die Zahlung konnte nicht gestartet werden. Bitte versuche es später erneut."
+  },
+  "promo": {
+    "otherProjects": "Unser anderes Projekt",
+    "roverText": "Regolith Rover: Fahre Mond- und Marsrover auf dem echten Gelände ihrer Landestellen.",
+    "roverDrive": "Hier fahren in unserem Spiel Regolith Rover:"
   }
 }

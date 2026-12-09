@@ -34,7 +34,9 @@ in that direction — computed on the device for your place and the current time
 * **Tonight** screen: is it worth going out, when, and is there a meteor shower.
 * Dark UI for night use, brightness control, **night vision (red)** mode.
 * PWA: installable, works offline after the first visit (app shell + catalogs precached; textures cached on use).
-* Privacy: no backend, no account, no analytics. Location stays on the device — except for the optional
+* **Telegram Mini App** (bot [@AstroPointSkyBot](https://t.me/AstroPointSkyBot)): the same site inside Telegram, free,
+  with an optional donation in Telegram Stars; see [docs/TELEGRAM.md](docs/TELEGRAM.md).
+* Privacy: no backend for your data, no account, no analytics. Location stays on the device — except for the optional
   weather forecast, which sends coordinates rounded to ~5 km to Open-Meteo after you enable it.
 
 ## Screens

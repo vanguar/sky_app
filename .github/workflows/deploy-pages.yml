@@ -27,10 +27,15 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
+      - run: npm --prefix telegram-bot test
       - name: Build (GitHub Pages base path)
         run: npm run build:pages
         env:
           PAGES_REPO_NAME: ${{ github.event.repository.name }}
+          # Telegram bot backend (telegram-bot/, Vercel) and username; repository variables.
+          # Without TG_API the app has no donation button (docs/TELEGRAM.md).
+          VITE_TG_API: ${{ vars.TG_API }}
+          VITE_TG_BOT: ${{ vars.TG_BOT }}
       - run: npx playwright install --with-deps chromium webkit
       - name: Test production Pages build before publishing
         run: npm run test:e2e

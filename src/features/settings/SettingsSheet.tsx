@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePlatform } from '../../app/providers/PlatformProvider';
 import { calibrateHeadingOffset } from '../../sensors/calibration';
@@ -15,6 +16,8 @@ import { skyBridge } from '../sky/sky-bridge';
 import type { SmoothingLevel } from '../../sensors/smoothing';
 import { useInstallPrompt } from '../../app/pwa';
 import { useWeatherStore } from '../../store/weather-store';
+import { donationsEnabled, homeScreen } from '../../platform/telegram/telegram';
+import { RoverPromo } from '../support/RoverPromo';
 
 export function SettingsSheet() {
   const { t, i18n } = useTranslation();
@@ -30,6 +33,12 @@ export function SettingsSheet() {
   const catalog = useCatalogStore((st) => st.catalog);
   const observer = useObserver();
   const install = useInstallPrompt();
+  // Telegram's "Add to home screen" (the Mini App has no browser install prompt).
+  const [canAddHome, setCanAddHome] = useState(false);
+  const addHome = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    addHome.current = homeScreen(setCanAddHome);
+  }, []);
 
   const calibrate = () => {
     const ref = selectedId ? resolveObject(selectedId, catalog) : null;
@@ -98,6 +107,21 @@ export function SettingsSheet() {
           {install && (
             <button type="button" className="menu-item" onClick={() => void install()}>
               {t('menu.install')}
+            </button>
+          )}
+          {canAddHome && (
+            <button type="button" className="menu-item" onClick={() => addHome.current()}>
+              {t('menu.homeScreen')}
+            </button>
+          )}
+          {donationsEnabled() && (
+            <button
+              type="button"
+              className="menu-item"
+              onClick={() => openPanel('support')}
+              data-testid="menu-support"
+            >
+              {t('menu.support')}
             </button>
           )}
         </nav>
@@ -207,6 +231,9 @@ export function SettingsSheet() {
         <h3>{t('settings.privacy')}</h3>
         <p className="small">{t('settings.privacyText')}</p>
         <p className="small muted">{t('settings.dataSources')}</p>
+      </section>
+      <RoverPromo />
+      <section className="sheet-section">
         <p className="small muted">{t('settings.version', { version: __APP_VERSION__ })}</p>
         <button
           type="button"

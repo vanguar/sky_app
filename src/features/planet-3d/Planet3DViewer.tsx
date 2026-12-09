@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -10,6 +10,8 @@ import { createProceduralTexture, createRingTexture } from './procedural-texture
 import { latLonToSphere } from './globe-math';
 import { useDialogFocus } from '../../utils/use-dialog-focus';
 import { ResourceScope } from './resource-scope';
+import { roverSitesOf, roverUrl } from '../../platform/telegram/rover';
+import { externalLink } from '../../platform/telegram/telegram';
 
 /** Bodies with a bundled public-domain map (see docs/DATA_SOURCES.md). */
 const PHOTO_MAPS: Partial<Record<GlobeId, string>> = {
@@ -411,6 +413,8 @@ export default function Planet3DViewer({ body, name, onClose }: Props) {
 
   if (!hasGlobe(body)) return null;
   const sat = isMoonId(body) ? SATELLITES[body] : null;
+  // Landing sites that can be driven in our game Regolith Rover (Moon and Mars only).
+  const roverSites = roverSitesOf(body);
 
   return (
     <div
@@ -460,6 +464,18 @@ export default function Planet3DViewer({ body, name, onClose }: Props) {
         {status === 'error' && <span className="warn">{t('errors.webgl')}</span>}
       </div>
       <footer className="viewer3d-bottom">
+        {roverSites.length > 0 && (
+          <p className="small rover-line" data-testid="rover-line">
+            <span aria-hidden="true">🚙 </span>
+            {t('promo.roverDrive')}{' '}
+            {roverSites.map((site, i) => (
+              <Fragment key={site.site}>
+                {i > 0 && ' · '}
+                <a {...externalLink(roverUrl(site, i18n.language))}>{site.label}</a>
+              </Fragment>
+            ))}
+          </p>
+        )}
         <p className="muted small">
           {t('planet3d.hint')} · {body === 'venus' && status !== 'fallback' && <>{t('planet3d.radar')} · </>}
           {body === 'titan' && status !== 'fallback' && <>{t('planet3d.titanHaze')} · </>}

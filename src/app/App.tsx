@@ -51,6 +51,9 @@ const WeatherSheet = lazy(() =>
 const MeteorsListSheet = lazy(() =>
   import('../features/meteors/MeteorsListSheet').then((module) => ({ default: module.MeteorsListSheet })),
 );
+const SupportSheet = lazy(() =>
+  import('../features/support/SupportSheet').then((module) => ({ default: module.SupportSheet })),
+);
 const MeteorShowerSheet = lazy(() =>
   import('../features/meteors/MeteorShowerSheet').then((module) => ({ default: module.MeteorShowerSheet })),
 );
@@ -170,6 +173,7 @@ export function App({ askLanguage }: { askLanguage: boolean }) {
           {panel === 'weather' && <WeatherSheet />}
           {panel === 'meteors' && <MeteorsListSheet />}
           {panel === 'meteor' && <MeteorShowerSheet />}
+          {panel === 'support' && <SupportSheet />}
         </Suspense>
       </ErrorBoundary>
 

@@ -16,7 +16,9 @@ export type Panel =
   /** List of all meteor showers of the year. */
   | 'meteors'
   /** One meteor shower card (shower = selected object id "meteor-<code>"). */
-  | 'meteor';
+  | 'meteor'
+  /** Voluntary donation with Telegram Stars, and our other project. */
+  | 'support';
 
 export interface Toast {
   id: number;

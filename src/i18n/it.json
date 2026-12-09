@@ -75,7 +75,9 @@
     "install": "Installa l'app",
     "tonight": "Stanotte",
     "weather": "Condizioni di osservazione",
-    "meteors": "Sciami meteorici"
+    "meteors": "Sciami meteorici",
+    "support": "⭐ Sostieni AstroPoint",
+    "homeScreen": "Aggiungi alla schermata Home"
   },
   "filters": {
     "label": "Filtri rapidi",
@@ -628,5 +630,20 @@
       "weatherFavourable": "Il meteo sembra favorevole.",
       "weatherUnfavourable": "Il meteo sembra sfavorevole."
     }
+  },
+  "support": {
+    "title": "Sostieni AstroPoint",
+    "text": "AstroPoint è gratuito e lo resterà, senza pubblicità né account. Se ti piace, puoi sostenerne lo sviluppo con le stelle di Telegram. Le donazioni sono volontarie e non sbloccano nulla.",
+    "choose": "Scegli un importo:",
+    "amount": "{{n}} ⭐",
+    "inTelegram": "Sostieni su Telegram",
+    "websiteHint": "Le donazioni si fanno con le stelle di Telegram nel nostro bot.",
+    "thanks": "Grazie per il tuo sostegno! Cieli sereni 💙",
+    "failed": "Impossibile avviare il pagamento. Riprova più tardi."
+  },
+  "promo": {
+    "otherProjects": "Il nostro altro progetto",
+    "roverText": "Regolith Rover: guida rover lunari e marziani sul vero terreno dei loro siti di atterraggio.",
+    "roverDrive": "Guida qui nel nostro gioco Regolith Rover:"
   }
 }
