@@ -42,6 +42,8 @@ jobs:
         env:
           E2E_SKIP_BUILD: '1'
           VITE_BASE: /${{ github.event.repository.name }}/
+          # The tests expect the donation button exactly when the build has a backend.
+          VITE_TG_API: ${{ vars.TG_API }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
